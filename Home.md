@@ -1,0 +1,1 @@
+Welcome to the Tai-e wiki! For any guidances, kindly refer to the right ("Navigation").
