@@ -3,7 +3,7 @@ It is very common for an analysis framework to conduct multiple analyses in a si
 
 ## Analysis Information Registration
 
-As mentioned in "[Develop A New Analysis](TODO:link)", to add a new analysis to Tai-e, one needs to register its information in analysis configuration file `src/main/resources/tai-e-analyses.yml`. Each analysis entry consists of five (or less) attributes:
+As mentioned in "[Develop A New Analysis](https://github.com/pascal-lab/Tai-e/wiki/How-to-Develop-A-New-Analysis-on-Tai%E2%80%90e%3F)", to add a new analysis to Tai-e, one needs to register its information in analysis configuration file `src/main/resources/tai-e-analyses.yml`. Each analysis entry consists of five (or less) attributes:
 
 #### 1. `description`: *a description of the analysis*
 This attribute is only for documenting purpose.
@@ -34,14 +34,14 @@ You don't need to write this attribute for an independent analysis.
 This attribute allowing to specify default values for all options of the analysis. These values can be overwritten by runtime-specified option values. You don't need to write this attribute if your analysis has no options.
 
 
-You can see examples about analysis registration in Section 5.1 of [our technique report](http://cs.nju.edu.cn/tiantan/taie.pdf) and `tai-e-analyses.yml`.
+You can see examples about analysis registration in Section 5.1 of [our technical report](http://cs.nju.edu.cn/tiantan/taie.pdf) and `tai-e-analyses.yml`.
 
 
 ## Analysis Plan
 
 At runtime, Tai-e first generates an analysis plan (essentially a list of analyses to be executed) based on `tai-e-analyses.yml` and runtime-provided option values, and then runs analyses in order according to the plan.
 
-As described in [Command-Line Options](TODO:link), there are two approaches to specify the analyses to execute. Next, we will explain how they affect the generated analysis plan.
+As described in [Command-Line Options](https://github.com/pascal-lab/Tai-e/wiki/How-to-Run-Tai%E2%80%90e%3F-(command%E2%80%90line-options)), there are two approaches to specify the analyses to execute. Next, we will explain how they affect the generated analysis plan.
 
 ### By Command-Line Options (Option `-a`)
 
