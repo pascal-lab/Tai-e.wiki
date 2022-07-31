@@ -3,7 +3,7 @@ It is very common for an analysis framework to conduct multiple analyses in a si
 
 ## Analysis Information Registration
 
-As mentioned in "[Develop A New Analysis](https://github.com/pascal-lab/Tai-e/wiki/How-to-Develop-A-New-Analysis-on-Tai%E2%80%90e%3F)", to add a new analysis to Tai-e, one needs to register its information in analysis configuration file `src/main/resources/tai-e-analyses.yml`. Each analysis entry consists of five (or less) attributes:
+As mentioned in [Develop A New Analysis](https://github.com/pascal-lab/Tai-e/wiki/How-to-Develop-A-New-Analysis-on-Tai%E2%80%90e%3F), to add a new analysis to Tai-e, one needs to register its information in analysis configuration file `src/main/resources/tai-e-analyses.yml`. Each analysis entry consists of five (or less) attributes:
 
 #### 1. `description`: *a description of the analysis*
 This attribute is only for documenting purpose.
