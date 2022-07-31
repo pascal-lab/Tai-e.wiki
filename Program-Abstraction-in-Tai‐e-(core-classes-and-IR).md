@@ -1,4 +1,4 @@
-This document introduces Tai-e's abstraction of the Java program being analyzed. You will likely need to use the classes introduced in this document when developing analyses on top of Tai-e. See Section 2 of [our technique report](http://cs.nju.edu.cn/tiantan/taie.pdf) for more discussions.
+This document introduces Tai-e's abstraction of the Java program being analyzed. You will likely need to use the classes introduced in this document when developing analyses on top of Tai-e. See Section 2 of [our technical report](http://cs.nju.edu.cn/tiantan/taie.pdf) for more discussions.
 
 
 ## Core Classes
