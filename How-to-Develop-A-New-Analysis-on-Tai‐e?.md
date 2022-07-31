@@ -18,7 +18,7 @@ At first, you need to implement your analysis class, which should extend either 
 
 Note that above `*Analysis` classes are generic and the type parameter is identical to the type of analysis result, which is the *return type* of the corresponding `analyze` method, i.e., Tai-e assumes that return value of `analyze` is the analysis result (and manages results based on such assumption). Below we give some tips that may be useful for developing new analysis.
 
-- *Get familiar with Tai-e*: See [Program Abstraction in Tai-e](TODO:link) for more information about Tai-e, such as the important classes that you might use when writing new analysis.
+- *Get familiar with Tai-e*: See [Program Abstraction in Tai-e](https://github.com/pascal-lab/Tai-e/wiki/Program-Abstraction-in-Tai%E2%80%90e-(core-classes-and-IR)) for more information about Tai-e, such as the important classes that you might use when writing new analysis.
 
 - *Obtain options*: Global options are available at `World.get().getOptions()`; options with respect to each analysis are dispatched to each `Analysis` object, and can be accessed by `getOptions()` within the analysis class.
 
@@ -27,7 +27,7 @@ Note that above `*Analysis` classes are generic and the type parameter is identi
 
 ## Step 2. Register the Analysis
 
-To make an analysis available in Tai-e, you need to register it by adding its information (such as analysis id, analysis class, etc.) to the configuration file `src/main/resources/tai-e-analyses.yml` ("config file" for short), which contains the information of all available analyses. Please refer to [Analysis Management](TODO:link) for details about analysis registration.
+To make an analysis available in Tai-e, you need to register it by adding its information (such as analysis id, analysis class, etc.) to the configuration file `src/main/resources/tai-e-analyses.yml` ("config file" for short), which contains the information of all available analyses. Please refer to [Analysis Management](https://github.com/pascal-lab/Tai-e/wiki/Analysis-Management) for details about analysis registration.
 
 After adding analysis information to config file, your analysis is now available in Tai-e.
 
