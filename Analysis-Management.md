@@ -34,7 +34,7 @@ You don't need to write this attribute for an independent analysis.
 This attribute allowing to specify default values for all options of the analysis. These values can be overwritten by runtime-specified option values. You don't need to write this attribute if your analysis has no options.
 
 
-You can see examples about analysis registration in Section 5.1 of [our technical report](https://arxiv.org/abs/2208.00337f) and `tai-e-analyses.yml`.
+You can see examples about analysis registration in Section 5.1 of [our technical report](https://arxiv.org/abs/2208.00337) and `tai-e-analyses.yml`.
 
 
 ## Analysis Plan
