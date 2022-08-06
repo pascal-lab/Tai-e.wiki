@@ -8,9 +8,9 @@ Below we introduce key options of pointer analysis and the analysis plugin syste
 
 The analysis id of pointer analysis is `pta`, and here we list its key options:
 
-- Context sensitivity: `cs:ci|k-[obj|type|call]`
+- Context sensitivity: `cs:ci|k-[obj|type|call][-k'h]`
   - Default value: `ci` (context insensitivity)
-  - Specify context sensitivity variant of the pointer analysis. It supports context insensitivity, and k-limiting object/type/call-site sensitivity, e.g., `1-obj` and `2-call`.
+  - Specify context sensitivity variant of the pointer analysis. It supports context insensitivity, and k-limiting object/type/call-site sensitivity, e.g., `1-obj` and `2-call`. By default, the limit for heap contexts is `k-1` (the recommended one). If you want to specify other limit for heap contexts, say `k'`, just append `-k'h`, e.g., `2-type-2h`.
 
 - Only analyze application code: `only-app:[true|false]`
   - Default value: `false`
@@ -27,8 +27,8 @@ The analysis id of pointer analysis is `pta`, and here we list its key options:
 - Advanced analysis: `advanced:<analysis>`
   - Default value: `null`
   - Enable advance pointer analysis technique. Currently, we have integrated following techniques:
-    - Zipper (option value: `zipper`): introduced in our [OOPSLA'18 paper](https://silverbullettt.bitbucket.io/papers/oopsla2018.pdf).
     - Zipper-e (option value: `zipper-e`): introduced in our [TOPLAS'20 paper](https://silverbullettt.bitbucket.io/papers/toplas2020.pdf).
+    - Zipper (option value: `zipper`): introduced in our [OOPSLA'18 paper](https://silverbullettt.bitbucket.io/papers/oopsla2018.pdf).
     - Scaler (option value: `scaler`): introduced in our [FSE'18 paper](https://silverbullettt.bitbucket.io/papers/fse2018.pdf).
     - Mahjong (option value: `mahjong`): introduced in our [PLDI'17 paper](https://silverbullettt.bitbucket.io/papers/pldi2017.pdf).
 
