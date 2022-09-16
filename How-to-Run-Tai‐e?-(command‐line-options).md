@@ -32,8 +32,9 @@ These options specify the Java program (say *P*) and library to be analyzed.
 - Main class (-m, --main-class): `-m <main-class>`
   - The main class (entry) of *P*. This class must declare a method with signature `public static void main(String[])`.
 
-- Input classes (--input-classes): `--input-classes=<inputClasses>[,<inputClasses>...]`
+- Input classes (--input-classes): `--input-classes=<inputClass>[,<inputClass>...]`
   - Add classes to the closed-world of *P*. Some Java programs use dynamic class loading so that Tai-e cannot reference to the relevant classes from the main class. Such classes can be added to the closed world by this option.
+  - The `<inputClass>` should follow the format of fully-qualified name in Java, e.g., `org.package.MyClass`.
 
 - Java version (-java): `-java <version>`
   - *Default value*: 6
