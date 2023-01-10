@@ -110,7 +110,7 @@ Suppose we are implementing a taint analysis that interacts with pointer analysi
 Analysis plugins are loaded via reflection, so that you do not need to modify existing code to integrate the plugin. Simply add the plugin class name to the `plugins` option of pointer analysis to turn it on:
 
 ```bash
-... -a pta plugins:[my.example.TaintAnalysis];...
+... -a pta=plugins:[my.example.TaintAnalysis];...
 ```
 
 That's it! Your taint analysis will run together with the pointer analysis.
