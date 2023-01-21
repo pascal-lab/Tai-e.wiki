@@ -48,6 +48,9 @@ The analysis id of pointer analysis is `pta`, and here we list its key options:
   - Default value: `null`
   - Specify action taken on the analysis result. When this option is `dump`, the pointer analysis will dump its entire points-to results (i.e., points-to sets of all pointers) after it finishes. Note that dumping points-to results can be very time- and space-consuming for large Java programs. By default, the results will be dumped to `System.out`. You can specify the path to dump file by option `action-file:<path/to/file>`.
 
+- Time limit: `time-limit:<time-limit>`
+  - Default value: `-1`
+  - Specify a time limit for pointer analysis (unit: second). When it is `-1`, there is no time limit.
 
 ## Analysis Plugin System
 We explain how this analysis plugin system works. As shown in figure below:
