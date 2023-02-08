@@ -55,7 +55,7 @@ The analysis id of pointer analysis is `pta`, and here we list its key options:
 ## Analysis Plugin System
 We explain how this analysis plugin system works. As shown in figure below:
 
-<img src="https://cs.nju.edu.cn/tiantan/images/solver-plugin.png" style="zoom:45%;" />
+![image](https://user-images.githubusercontent.com/1254026/217525437-65907c7a-7102-4732-8cdf-e1d0efa29b04.png)
 
 The analysis plugin system includes a pointer analysis solver (`pascal.taie.analysis.pta.core.solver.Solver`) and a number of analyses that communicate with it. Each of these analyses is referred to as an analysis plugin that needs to implement interface `pascal.taie.analysis.pta.plugin.Plugin`.
 The interactions between pointer analysis solver and analysis plugin are carried out by calling each other's APIs of `Solver` and `Plugin`, which are highlighted in *blue* and *red*, respectively. The `Solver` APIs have been implemented in the framework, and developers only need to implement the related APIs of `Plugin`, which are invoked by `Solver` at different stages (e.g., initialization and finishing) or on different events (e.g., discovery of new points-to relations and call edges). The additional auxiliary APIs, e.g., `Solver.addStmts()` and `Plugin.onNewMethod()`, are optional and designed to make it easier to implement specific analysis logics.
