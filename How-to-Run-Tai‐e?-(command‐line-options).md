@@ -29,11 +29,14 @@ These options specify the Java program (say *P*) and library to be analyzed.
     - Relative/Absolute path to a directory which contains `.class` (or `.java`) files
 > Note that the path separator varies on different systems: it is `:` on Unix-like systems, and `;` on Windows.
 
+- Application class paths (-acp, --app-class-path): `-acp <path>[:<path>...]`
+  - Class paths for Tai-e to locate the application classes of *P*. The usage of this option is exactly the same as `-cp`. The difference between `-cp` and `-acp` is that for the classes in `-cp`, only the ones referenced by the application/main/input classes are added to the closed world of *P*； but all classes in `-acp` will be added to the closed world.
+
 - Main class (-m, --main-class): `-m <main-class>`
   - The main class (entry) of *P*. This class must declare a method with signature `public static void main(String[])`.
 
 - Input classes (--input-classes): `--input-classes=<inputClass>[,<inputClass>...]`
-  - Add classes to the closed-world of *P*. Some Java programs use dynamic class loading so that Tai-e cannot reference to the relevant classes from the main class. Such classes can be added to the closed world by this option.
+  - Add classes to the closed world of *P*. Some Java programs use dynamic class loading so that Tai-e cannot reference to the relevant classes from the main class. Such classes can be added to the closed world by this option.
   - The `<inputClass>` should follow the format of fully-qualified name in Java, e.g., `org.package.MyClass`.
 
 - Java version (-java): `-java <version>`
@@ -87,12 +90,15 @@ The option system is expressive, and it supports various types of option values,
 
 Option `-a` is repeatable, so that if you need to execute multiple analyses in a single run of Tai-e, say `A1` and `A2`, just repeat `-a` like: `-a A1 -a A2`.
 
-
 #### Plan file (-p, --plan-file): `-p <file-path>`
 
 Alternatively, you can specify the analyses to be executed (called an analysis plan) in a plan file, and use `-p` to process the file. Similar to `-a`, you need to specify the *id* and *options* (if necessary) for each analysis in the file. The plan file should be written in YAML. 
 
 Note that options `-a` and `-p` are mutually-exclusive, thus you *cannot* specify them simultaneously. See [Analysis Management](https://github.com/pascal-lab/Tai-e/wiki/Analysis-Management) for more information about these two options.
+
+#### Keep results of specific analyses (-kr, --keep-result): `-kr <id>[,<id>...]`
+
+By default, Tai-e keeps results of all executed analyses in memory. If you run multiple analyses and care about the results of only some of them, you could use this option to specify these analyses, then every time Tai-e executes an analysis, it will automatically detect and clean the analysis results which are not used by subsequent analyses to save memory.
 
 
 ## Other Options
