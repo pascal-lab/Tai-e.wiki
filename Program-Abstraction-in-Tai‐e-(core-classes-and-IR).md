@@ -18,7 +18,11 @@ This document introduces Tai-e's abstraction of the Java program being analyzed.
 
 ## Tai-e IR
 
-Tai-e IR is typed, 3-address, statement and expression based representation of Java method body. The IR classes reside in package `pascal.taie.ir` and its sub-packages.
+Tai-e IR is typed, 3-address, statement and expression based representation of Java method body.
+
+You could dump IR for the classes of input program to `.tir` files via option `-a ir-dumper`. By default, Tai-e dumps IR to its default output directory, i.e., `output/`. If you want to dump IR to specified directory, just use option `-a ir-dumper=dump-dir:path/to/dir`. `ir-dumper` is implemented as a class analysis, thus the scope of classes it dumps are affected by option [`-scope`](https://github.com/pascal-lab/Tai-e/wiki/How-to-Run-Tai%E2%80%90e%3F-(command%E2%80%90line-options)#general-analysis-options).
+
+The IR classes reside in package `pascal.taie.ir` and its sub-packages.
 
 There are three core classes in Tai-e IR:
 
