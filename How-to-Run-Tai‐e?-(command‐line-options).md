@@ -30,7 +30,8 @@ These options specify the Java program (say *P*) and library to be analyzed.
 > Note that the path separator varies on different systems: it is `:` on Unix-like systems, and `;` on Windows.
 
 - Application class paths (-acp, --app-class-path): `-acp <path>[:<path>...]`
-  - Class paths for Tai-e to locate the application classes of *P*. The usage of this option is exactly the same as `-cp`. The difference between `-cp` and `-acp` is that for the classes in `-cp`, only the ones referenced by the application/main/input classes are added to the closed world of *P*； but all classes in `-acp` will be added to the closed world.
+  - Class paths for Tai-e to locate the application classes of *P*. The usage of this option is exactly the same as `-cp`.
+  - The difference between `-cp` and `-acp` is that for the classes in `-cp`, only the ones referenced by the application/main/input classes are added to the closed world of *P*; but all classes in `-acp` will be added to the closed world.
 
 - Main class (-m, --main-class): `-m <main-class>`
   - The main class (entry) of *P*. This class must declare a method with signature `public static void main(String[])`.
