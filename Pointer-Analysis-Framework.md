@@ -20,21 +20,36 @@ The analysis id of pointer analysis is `pta`, and here we list its key options:
   - Default value: `true`
   - Specify whether to consider the methods that are called implicitly by the JVM as entry points of the pointer analysis. When it is `false`, these methods are not considered as entry points, leading to a possibly unsound points-to result.
 
-- Object merging: `merge-string-constants`/`merge-string-objects`/`merge-string-builder`/`merge-exception-objects:[true|false]`
-  - Default value: `false` for `merge-string-constants` and `true` for others
+- String constants: `distinguish-string-constants:<strategy>`
+  - Default value: `reflection`
+  - Specify which string constants to distinguish. Currently support the following strategies:
+    - `reflection`: only distinguish reflection-relevant string constants, i.e., class, method, and field names.
+    - `null`: do not distinguish any string constants, i.e., merge all of them.
+    - `all`: distinguish all string constants.
+    - `<predicate-class>`: You could implement your strategy to distinguish string constants. In this case, just give fully-qualified name of your predicate class here. See [IsReflectionString](https://github.com/pascal-lab/Tai-e/blob/master/src/main/java/pascal/taie/analysis/pta/core/heap/IsReflectionString.java) as an example.
+
+- Object merging: `merge-string-objects`/`merge-string-builder`/`merge-exception-objects:[true|false]`
+  - Default value: `true`.
   - Specify whether to merge corresponding objects.
 
 - Advanced analysis: `advanced:<analysis>`
   - Default value: `null`
   - Enable advance pointer analysis technique. Currently, we have integrated following techniques:
-    - Zipper-e (option value: `zipper-e`): introduced in our [TOPLAS'20 paper](https://silverbullettt.bitbucket.io/papers/toplas2020.pdf).
-    - Zipper (option value: `zipper`): introduced in our [OOPSLA'18 paper](https://silverbullettt.bitbucket.io/papers/oopsla2018.pdf).
-    - Scaler (option value: `scaler`): introduced in our [FSE'18 paper](https://silverbullettt.bitbucket.io/papers/fse2018.pdf).
-    - Mahjong (option value: `mahjong`): introduced in our [PLDI'17 paper](https://silverbullettt.bitbucket.io/papers/pldi2017.pdf).
+    - Zipper-e (option value: `zipper-e`): introduced in our [TOPLAS'20 paper](https://cs.nju.edu.cn/tiantan/papers/toplas2020.pdf).
+    - Zipper (option value: `zipper`): introduced in our [OOPSLA'18 paper](https://cs.nju.edu.cn/tiantan/papers/oopsla2018.pdf).
+    - Scaler (option value: `scaler`): introduced in our [FSE'18 paper](https://cs.nju.edu.cn/tiantan/papers/fse2018.pdf).
+    - Mahjong (option value: `mahjong`): introduced in our [PLDI'17 paper](https://cs.nju.edu.cn/tiantan/papers/pldi2017.pdf).
 
 - Reflection log: `reflection-log:<path/to/log>`
   - Default value: `null`
-  - Specify the path to reflection log file (currently supports the output format of TamiFlex). When this file is given, pointer analysis will resolve targets of reflective calls according to the log.
+  - Specify the path to reflection log file. For the reflective calls specified in the log file, pointer analysis will resolve them by their targets in the log file. (currently supports the output format of [TamiFlex](https://github.com/secure-software-engineering/tamiflex), and see [ReflectiveAction.log](https://github.com/pascal-lab/Tai-e/blob/master/src/test/resources/pta/reflection/ReflectiveAction.log) as an example). 
+
+- Reflection inference: `reflection-inference:<strategy>`
+  - Default value: `string-constant`.
+  - Specify strategy for static reflection inference. This option can work together with `reflection-log`, and if the targets of a reflective call are given in the log, reflection inference will ignore the call. Currently support the following strategies:
+    - String constant based inference (option value: `string-constant`): resolve reflective calls by string constants.
+    - Solar (option value: `solar`): introduced in our [TOSEM'19 paper](https://cs.nju.edu.cn/tiantan/papers/tosem2019.pdf).
+    - No inference (option value: `null`): disable reflection inference.
 
 - Taint analysis: `taint-config:<path/to/config>`
   - Default value: `null`
@@ -44,9 +59,13 @@ The analysis id of pointer analysis is `pta`, and here we list its key options:
   - Default value: `[]`
   - Activate plugins. To enable a plugin, just add fully-qualified name of the plugin class to this list.
 
-- Action on analysis results: `action:<action>`
-  - Default value: `null`
-  - Specify action taken on the analysis result. When this option is `dump`, the pointer analysis will dump its entire points-to results (i.e., points-to sets of all pointers) after it finishes. Note that dumping points-to results can be very time- and space-consuming for large Java programs. By default, the results will be dumped to `System.out`. You can specify the path to dump file by option `action-file:<path/to/file>`.
+- Dump points-to results (without context information): `dump-ci:[true|false]`
+  - Default value: `false`
+  - Specify whether to dump points-to results. The dumping could be time-consuming for complex programs.
+
+- Dump points-to results (with context information): `dump:[true|false]`
+  - Default value: `false`
+  - Specify whether to dump points-to results. The dumping could be very time-consuming for complex programs.
 
 - Time limit: `time-limit:<time-limit>`
   - Default value: `-1`
