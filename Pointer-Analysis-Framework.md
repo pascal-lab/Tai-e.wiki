@@ -61,11 +61,11 @@ The analysis id of pointer analysis is `pta`, and here we list its key options:
 
 - Dump points-to results (without context information): `dump-ci:[true|false]`
   - Default value: `false`
-  - Specify whether to dump points-to results. The dumping could be time-consuming for complex programs.
+  - Specify whether to dump points-to results.
 
 - Dump points-to results (with context information): `dump:[true|false]`
   - Default value: `false`
-  - Specify whether to dump points-to results. The dumping could be very time-consuming for complex programs.
+  - Specify whether to dump points-to results.
 
 - Time limit: `time-limit:<time-limit>`
   - Default value: `-1`
