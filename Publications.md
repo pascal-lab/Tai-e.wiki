@@ -1,3 +1,5 @@
+- Tian Tan and Yue Li. **Tai-e: A Developer-Friendly Static Analysis Framework for Java by Harnessing the Good Designs of Classics**. In Proceedings of the 32nd ACM SIGSOFT International Symposium on Software Testing and Analysis, Seattle, WA, USA. July 17--21, 2023 (ISSTA'23).
+
 - Wenjie Ma, Shengyuan Yang, Tian Tan, Xiaoxing Ma, Chang Xu and Yue Li. *Context Sensitivity without Context: A Cut-Shortcut Approach to Fast and Precise Pointer Analysis*. In Proceedings of the ACM on Programming Languages, 2023 (PLDI'23).
 
 - Tian Tan, Yue Li, Xiaoxing Ma, Chang Xu, and Yannis Smaragdakis. *Making Pointer Analysis More Precise by Unleashing the Power of Selective Context Sensitivity*. In Proceedings of the ACM on Programming Languages, 2021 (OOPSLA'21).
