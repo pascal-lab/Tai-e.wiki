@@ -115,6 +115,9 @@ By default, Tai-e keeps results of all executed analyses in memory. If you run m
   - Merely generate analysis plan file (the plan will not be executed) to `output/tai-e-plan.yml`.
   - This option works only when the analysis plan is specified by option `-a`, and it is provided to help the user compose analysis plan file.
 
+- World cache mode (-XX-world-cache-mode)
+  - **Experimental Feature**: enable world cache mode to save build time by caching the completed built world to the disk.
+  - When enabled, it will attempt to load the cached world instead of rebuilding it from scratch, provided that the analyzed program (i.e. classPath, mainClass and so on) remain unchanged. This option is particularly useful during development, when the analyzed program remains the same, but the analyzer code is modified and run repeatedly, thus saving developers' valuable time.
 
 ## A Usage Example of Command-Line Options
 
@@ -122,10 +125,11 @@ We give an example of how to analyze a program by Tai-e. Suppose we want to anal
 - *P* consists of two jar files: `foo.jar` and `bar.jar`
 - *P*'s main class is `baz.Main`
 - *P* is analyzed together with Java 8
-- we run 2-type-sensitive pointer analysis and merge all string constants in *P*
+- we run 2-type-sensitive pointer analysis and limit the execution time of pointer analysis to 60 seconds
 
 Then the options would be:
 
 ```bash
-java -cp tai-e-all.jar pascal.taie.Main -cp foo.jar;bar.jar -m baz.Main -java 8 -a pta=cs:2-type;merge-string-constants:true
+java -cp tai-e-all.jar pascal.taie.Main -cp foo.jar;bar.jar -m baz.Main -java 8 -a pta=cs:2-type;time-limit:60
 ```
+
