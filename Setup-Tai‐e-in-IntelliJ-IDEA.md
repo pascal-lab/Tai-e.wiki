@@ -31,22 +31,18 @@ You may wait a moment for importing Tai-e.
 
 Go to `File > Project Structure…`, click "Project SDK", select JDK 17. Next, expand "Language level", select "SDK default" (if the default is just 17) or "17 - Sealed types, always-strict floating-point semantics":
 
-<img src="https://user-images.githubusercontent.com/1254026/229351449-eb1a6b79-2074-4bdd-a785-6d33ef4b5af2.png" width="750" />
+<img src="https://github.com/pascal-lab/Tai-e/assets/35210901/86b15fae-ca43-4beb-a738-638af2144eab" width="651" />
 
 > *Note*: If you have not installed JDK 17 yet, just select `Add SDK > Download JDK…`, and select "17" for "Version", any "Vendor" (usually "Oracle OpenJDK"), and "Location" to be installation location (default is fine), and then click "Download" to start downloading in background:
 
-<img src="https://user-images.githubusercontent.com/1254026/229351545-e3baa927-8aa1-498b-9128-18551192d411.png" width="750" />
+<img src="https://github.com/pascal-lab/Tai-e/assets/35210901/3fa4dde0-a309-4bde-a18c-4913e146b31d" width="700" />
 
 
-### Step 5 (optional)
+### Step 5
 
-As Tai-e is a Gradle project, IntelliJ IDEA always build and run it with Gradle by default, which makes it a bit slower and always output some annoying Gradle-related messages:
+As Tai-e is a Gradle project, IntelliJ IDEA always builds and runs it by delegating to Gradle. However, it's important to note that the JVM used by Gradle may differ from the JVM used by the project on certain individuals' machines. To ensure consistency, just go to `File > Settings -> ...`, and change the Gradle JVM to "Project SDK":
 
-<img src="https://user-images.githubusercontent.com/1254026/229351605-c80734ea-8266-4fb5-ab85-907dae89b90e.png" width="700" />
-
-To get rid of these problems, you could use IntelliJ IDEA instead of Gradle to build and run Tai-e. Just go to `File > Settings`, and change the build and run tool from Gradle to IntelliJ IDEA:
-
-<img src="https://user-images.githubusercontent.com/1254026/229351653-15d41151-0ad2-4c9d-92ec-3e988c80799b.png" width="750" />
+<img src="https://github.com/pascal-lab/Tai-e/assets/35210901/5bd4ed6f-8187-4afb-9c81-1a7c0a20cb2a" width="750" />
 
 ### Step 6
 
